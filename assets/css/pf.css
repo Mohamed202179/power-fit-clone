@@ -69,8 +69,9 @@ h1,h2,h3,h4,.pf-h{font-family:var(--font-display);font-weight:700;text-transform
 .pf-cart-btn{display:inline-flex;align-items:center;gap:.9rem;background:none;border:0;color:#fff;white-space:nowrap}
 .pf-cart-btn__count{position:relative}
 .pf-cart-btn__count span{position:absolute;top:-6px;right:-8px;background:var(--pf-yellow);color:#0b0b0b;border-radius:999px;font-size:1rem;font-weight:700;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px}
-.pf-cart-btn__label{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;font-size:1.05rem;line-height:1.15;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.pf-cart-btn__label b{font-size:1.2rem;letter-spacing:0;text-transform:none;font-weight:600}
+.pf-cart-btn__label{display:inline-flex;align-items:baseline;gap:.55rem;font-size:1.15rem;line-height:1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pf-cart-btn__label span::after{content:'·';margin-inline-start:.55rem;opacity:.5}
+.pf-cart-btn__label b{font-size:1.15rem;letter-spacing:0;text-transform:none;font-weight:600}
 .pf-burger{display:inline-flex}
 
 /* mega menu */
