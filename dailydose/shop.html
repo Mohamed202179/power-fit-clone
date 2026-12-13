@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop all products | Daily Dose</title>
+<meta name="description" content="Every product in the Daily Dose catalogue: protein, creatine, pre-workout, mass gainers, vitamins and accessories.">
+<link rel="icon" href="assets/img/dd-mark.png">
+<link rel="stylesheet" href="assets/css/dd.css?v=1">
+</head>
+<body data-brand="Daily Dose">
+<main>
+<section class="dd-page-hero"><div class="dd-wrap"><h1>All products</h1><nav><a href="index.html">Home</a> / Shop</nav></div></section>
+<section class="dd-section"><div class="dd-wrap dd-shop">
+  <aside class="dd-filters">
+    <h4>Category</h4><div data-cats><a href="shop.html?cat=" class="is-active">All products <span style="color:#9a9a9a">(102)</span></a><a href="shop.html?cat=accessories">Accessories <span style="color:#9a9a9a">(5)</span></a><a href="shop.html?cat=amino-acids">Amino acids <span style="color:#9a9a9a">(3)</span></a><a href="shop.html?cat=beta-alanine">Beta-Alanine <span style="color:#9a9a9a">(1)</span></a><a href="shop.html?cat=carbohydrates">Carbohydrates <span style="color:#9a9a9a">(3)</span></a><a href="shop.html?cat=creatine">Creatine <span style="color:#9a9a9a">(21)</span></a><a href="shop.html?cat=fat-burner">Fat burner <span style="color:#9a9a9a">(5)</span></a><a href="shop.html?cat=iso-protein">ISO protein <span style="color:#9a9a9a">(8)</span></a><a href="shop.html?cat=l-arginine">L-Arginine <span style="color:#9a9a9a">(1)</span></a><a href="shop.html?cat=l-carnitine">L-carnitine <span style="color:#9a9a9a">(3)</span></a><a href="shop.html?cat=l-citrulline">L-citrulline <span style="color:#9a9a9a">(2)</span></a><a href="shop.html?cat=l-glutamine">L-Glutamine <span style="color:#9a9a9a">(4)</span></a><a href="shop.html?cat=mass-gainers">Mass gainers <span style="color:#9a9a9a">(5)</span></a><a href="shop.html?cat=multivitamins">Multivitamins <span style="color:#9a9a9a">(18)</span></a><a href="shop.html?cat=omega3">Omega3 <span style="color:#9a9a9a">(6)</span></a><a href="shop.html?cat=pre-workout">Pre workout <span style="color:#9a9a9a">(4)</span></a><a href="shop.html?cat=whey-protein">Whey protein <span style="color:#9a9a9a">(13)</span></a></div>
+    <h4>Brand</h4><div data-brands><label><input type="checkbox" name="brand" value="Evolve">Evolve <span style="color:#9a9a9a">(7)</span></label><label><input type="checkbox" name="brand" value="Red rex">Red rex <span style="color:#9a9a9a">(6)</span></label><label><input type="checkbox" name="brand" value="Skeleton">Skeleton <span style="color:#9a9a9a">(6)</span></label><label><input type="checkbox" name="brand" value="Nutriville">Nutriville <span style="color:#9a9a9a">(6)</span></label><label><input type="checkbox" name="brand" value="Yava labs">Yava labs <span style="color:#9a9a9a">(5)</span></label><label><input type="checkbox" name="brand" value="Optimum nutrition">Optimum nutrition <span style="color:#9a9a9a">(4)</span></label><label><input type="checkbox" name="brand" value="Nutrex">Nutrex <span style="color:#9a9a9a">(4)</span></label><label><input type="checkbox" name="brand" value="Optimum Nutrition">Optimum Nutrition <span style="color:#9a9a9a">(4)</span></label><label><input type="checkbox" name="brand" value="Superior 14">Superior 14 <span style="color:#9a9a9a">(4)</span></label><label><input type="checkbox" name="brand" value="Marvelous">Marvelous <span style="color:#9a9a9a">(3)</span></label><label><input type="checkbox" name="brand" value="Farah secrets">Farah secrets <span style="color:#9a9a9a">(3)</span></label><label><input type="checkbox" name="brand" value="NUTREX">NUTREX <span style="color:#9a9a9a">(3)</span></label><label><input type="checkbox" name="brand" value="DY">DY <span style="color:#9a9a9a">(2)</span></label><label><input type="checkbox" name="brand" value="Kevin levrone">Kevin levrone <span style="color:#9a9a9a">(2)</span></label><label><input type="checkbox" name="brand" value="Quamtrax">Quamtrax <span style="color:#9a9a9a">(2)</span></label><label><input type="checkbox" name="brand" value="YAVA LABS">YAVA LABS <span style="color:#9a9a9a">(2)</span></label><label><input type="checkbox" name="brand" value="Nutrabolics">Nutrabolics <span style="color:#9a9a9a">(1)</span></label><label><input type="checkbox" name="brand" value="SKELETON">SKELETON <span style="color:#9a9a9a">(1)</span></label></div>
+    <h4>Price</h4>
+    <label><input type="checkbox" name="price" value="0-500">Under LE 500</label>
+    <label><input type="checkbox" name="price" value="500-1000">LE 500 - 1,000</label>
+    <label><input type="checkbox" name="price" value="1000-2000">LE 1,000 - 2,000</label>
+    <label><input type="checkbox" name="price" value="2000-99999">Over LE 2,000</label>
+    <h4>Availability</h4>
+    <label><input type="checkbox" name="stock" value="in">In stock only</label>
+  </aside>
+  <div>
+    <div class="dd-toolbar"><span class="dd-count" data-count>Loading...</span>
+      <label style="display:flex;align-items:center;gap:.8rem;font-size:1.3rem">Sort
+        <select data-sort><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name A-Z</option></select></label>
+    </div>
+    <div class="dd-grid" data-grid></div>
+    <div class="dd-pager" data-pager></div>
+  </div>
+</div></section>
+</main>
+<script src="assets/js/dd.js?v=1"></script>
+<script>
+
+window.ddPage = function () {
+  var grid = document.querySelector('[data-grid]');
+  var countEl = document.querySelector('[data-count]');
+  var pager = document.querySelector('[data-pager]');
+  var params = new URLSearchParams(location.search);
+  var state = { cat: params.get('cat') || '', goal: params.get('goal') || '', page: 1, sort: 'featured', brands: [], prices: [], inStock: false };
+  var PER = 12;
+  function matchCat(p, cat) {
+    if (!cat) return true;
+    var hit = window.DD_CATS.filter(function (c) { return c[1] === cat; })[0];
+    return hit ? p.cat === hit[0] : true;
+  }
+  function filtered() {
+    var list = window.__cat.filter(function (p) {
+      if (!matchCat(p, state.cat)) return false;
+      if (state.inStock && p.stock !== 'in') return false;
+      if (state.brands.length && state.brands.indexOf(p.brand) < 0) return false;
+      if (state.prices.length) {
+        var ok = state.prices.some(function (r) {
+          var a = r.split('-').map(Number);
+          return p.price >= a[0] && p.price <= a[1];
+        });
+        if (!ok) return false;
+      }
+      return true;
+    });
+    if (state.sort === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
+    if (state.sort === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
+    if (state.sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    return list;
+  }
+  function render() {
+    var list = filtered();
+    var pages = Math.max(1, Math.ceil(list.length / PER));
+    if (state.page > pages) state.page = 1;
+    var slice = list.slice((state.page - 1) * PER, state.page * PER);
+    grid.innerHTML = slice.map(window.ddCard).join('');
+    countEl.textContent = list.length.toLocaleString('en-US') + ' products';
+    var ph = '';
+    for (var i = 1; i <= pages; i++) ph += '<button type="button" data-page="' + i + '"' + (i === state.page ? ' class="is-active"' : '') + '>' + i + '</button>';
+    pager.innerHTML = pages > 1 ? ph : '';
+    window.ddBindAdd(grid);
+    window.ddReveal();
+  }
+  pager.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-page]');
+    if (!b) return;
+    state.page = +b.getAttribute('data-page');
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.querySelector('[data-sort]').addEventListener('change', function (e) { state.sort = e.target.value; state.page = 1; render(); });
+  document.querySelectorAll('input[name=brand]').forEach(function (c) {
+    c.addEventListener('change', function () {
+      state.brands = Array.from(document.querySelectorAll('input[name=brand]:checked')).map(function (x) { return x.value; });
+      state.page = 1; render();
+    });
+  });
+  document.querySelectorAll('input[name=price]').forEach(function (c) {
+    c.addEventListener('change', function () {
+      state.prices = Array.from(document.querySelectorAll('input[name=price]:checked')).map(function (x) { return x.value; });
+      state.page = 1; render();
+    });
+  });
+  document.querySelector('input[name=stock]').addEventListener('change', function (e) { state.inStock = e.target.checked; state.page = 1; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cats] a'), function (a) {
+    var u = new URL(a.href);
+    a.classList.toggle('is-active', (u.searchParams.get('cat') || '') === (state.cat || ''));
+  });
+  window.ddLoad().then(function (d) { window.__cat = d; render(); });
+};
+</script>
+</body>
+</html>

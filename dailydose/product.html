@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product | Daily Dose</title>
+<meta name="description" content="Product details, price and facts from the Daily Dose catalogue.">
+<link rel="icon" href="assets/img/dd-mark.png">
+<link rel="stylesheet" href="assets/css/dd.css?v=1">
+</head>
+<body data-brand="Daily Dose">
+<main>
+<section class="dd-section" style="padding-top:2.4rem"><div class="dd-wrap">
+  <nav style="font-size:1.25rem;color:#6b6b6b;margin-bottom:1.6rem"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span data-p-crumb></span></nav>
+  <div class="dd-pdp">
+    <div class="dd-pdp__gallery"><div class="dd-pdp__thumbs" data-p-thumbs></div>
+      <div class="dd-pdp__main"><img data-p-main alt=""></div></div>
+    <div>
+      <span class="dd-card__brand" data-p-brandline></span>
+      <h1 data-p-name>Loading...</h1>
+      <div class="dd-pdp__price"><span data-p-price></span></div>
+      <div class="dd-note" data-p-note>100'https://wa.me/201090663336'uthentic &middot; free shipping over LE 3,000 &middot; 1-3 day delivery in Cairo and Giza, 3-5 elsewhere</div>
+      <div class="dd-pdp__buy">
+        <button class="dd-btn dd-btn--yellow" type="button" data-p-add>Add to cart</button>
+        <a class="dd-btn dd-btn--outline" href="__WA__" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+      <div class="dd-pdp__meta">
+        <span>Reference: <b data-p-sku>-</b></span>
+        <span>Brand: <b data-p-brand>-</b></span>
+        <span>Category: <b data-p-cat>-</b></span>
+        <span>Availability: <b data-p-avail>-</b></span>
+      </div>
+      <div class="dd-pdp__desc" data-p-desc></div>
+    </div>
+  </div>
+  <div class="dd-head" style="margin-top:4.8rem"><div><span class="dd-eyebrow">More to stack</span><h2>Related products</h2></div></div>
+  <div class="dd-grid" data-related></div>
+</div></section>
+</main>
+<script src="assets/js/dd.js?v=1"></script>
+<script>
+
+window.ddPage = function () {
+  var id = new URLSearchParams(location.search).get('id');
+  window.ddLoad().then(function (d) {
+    var p = d.filter(function (x) { return x.id === id; })[0] || d[0];
+    document.title = p.name + ' | Daily Dose';
+    document.querySelector('[data-p-name]').textContent = p.name;
+    document.querySelector('[data-p-crumb]').textContent = p.name.slice(0, 48);
+    document.querySelector('[data-p-brandline]').textContent = p.brand || p.cat;
+    document.querySelector('[data-p-price]').innerHTML =
+      '<span style="font-family:var(--font-display);font-size:3rem;font-weight:800">' + (p.variants > 1 ? 'From ' : '') + window.ddCart.money(p.price) + '</span>';
+    var main = document.querySelector('[data-p-main]');
+    main.src = p.img; main.alt = p.name;
+    document.querySelector('[data-p-sku]').textContent = p.id.slice(0, 8).toUpperCase();
+    document.querySelector('[data-p-brand]').textContent = p.brand || '-';
+    document.querySelector('[data-p-cat]').textContent = p.cat;
+    document.querySelector('[data-p-avail]').textContent = p.stock === 'in' ? 'In stock' : 'Out of stock';
+    var facts = '<p class="dd-note--plain">The store publishes no written description for this product, so none is shown here rather than invented. What it does publish is above: brand, category, flavour' + (p.flavor ? ' (' + p.flavor + ')' : '') + ', price and availability.</p>';
+    document.querySelector('[data-p-desc]').innerHTML = facts;
+    var addBtn = document.querySelector('[data-p-add]');
+    if (p.stock === 'out') { addBtn.disabled = true; addBtn.textContent = 'Out of stock'; }
+    addBtn.addEventListener('click', function () { window.ddCart.add(p); });
+    var rel = d.filter(function (x) { return x.id !== p.id && x.cat === p.cat; }).slice(0, 8);
+    if (rel.length < 4) rel = d.filter(function (x) { return x.id !== p.id; }).slice(0, 8);
+    var relBox = document.querySelector('[data-related]');
+    relBox.innerHTML = rel.map(window.ddCard).join('');
+    window.ddBindAdd(relBox);
+    window.ddReveal();
+  });
+};
+</script>
+</body>
+</html>
