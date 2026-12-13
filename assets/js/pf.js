@@ -21,7 +21,7 @@
 
   function shell() {
     var path = location.pathname.split('/').pop() || 'index.html';
-    var bar = ['Free shipping on orders above 4000EGP', 'Free shipping on orders above 4000EGP', 'Free shipping on orders above 4000EGP'];
+    var bar = ['Free shipping on orders above 4000 EGP', 'Free shipping on orders above 4000 EGP', 'Free shipping on orders above 4000 EGP'];
     var barHtml = '';
     for (var r = 0; r < 2; r++) bar.forEach(function (t) { barHtml += '<span class="pf-bar__item">' + t + '</span>'; });
 
@@ -40,7 +40,7 @@
           '<a class="pf-icon" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>' +
           '<button class="pf-cart-btn" type="button" data-open="cart" aria-label="Cart">' +
             '<span class="pf-cart-btn__count"><svg class="pf-icon" viewBox="0 0 24 24" style="stroke:#fff"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span data-cart-count>0</span></span>' +
-            '<span class="pf-cart-btn__label">Cart<br><b data-cart-total>LE 0</b></span>' +
+            '<span class="pf-cart-btn__label"><span>Cart</span><b data-cart-total>LE 0</b></span>' +
           '</button>' +
         '</div></div>' +
         '<div class="pf-mega" data-mega><div class="pf-mega__grid">' +

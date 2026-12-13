@@ -50,8 +50,9 @@ h1,h2,h3,h4,.pf-h{font-family:var(--font-display);font-weight:700;text-transform
 .pf-bar{background:var(--pf-yellow);color:var(--pf-black);height:var(--bar-h);display:flex;align-items:center;overflow:hidden;font-weight:600}
 .pf-bar__track{display:flex;gap:0;white-space:nowrap;animation:pfMarquee 34s linear infinite;will-change:transform}
 .pf-bar:hover .pf-bar__track{animation-play-state:paused}
-.pf-bar__item{display:inline-flex;align-items:center;gap:.8rem;padding:0 2.4rem;font-size:1.25rem;letter-spacing:.08em;text-transform:uppercase}
-.pf-bar__item::before{content:'🇪🇬'}
+.pf-bar__item{display:inline-flex;align-items:center;gap:.8rem;padding:0 2.6rem;font-size:1.25rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pf-bar__item::after{content:'•';margin-inline-start:2.6rem;opacity:.45}
+.pf-bar__item::before{content:''}
 @keyframes pfMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- header ---------- */
@@ -65,10 +66,11 @@ h1,h2,h3,h4,.pf-h{font-family:var(--font-display);font-weight:700;text-transform
 .pf-icon{background:none;border:0;padding:.6rem;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;transition:background .2s}
 .pf-icon:hover{background:rgba(255,255,255,.1)}
 .pf-icon svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.7}
-.pf-cart-btn{display:inline-flex;align-items:center;gap:.8rem;background:none;border:0;color:#fff}
+.pf-cart-btn{display:inline-flex;align-items:center;gap:.9rem;background:none;border:0;color:#fff;white-space:nowrap}
 .pf-cart-btn__count{position:relative}
 .pf-cart-btn__count span{position:absolute;top:-6px;right:-8px;background:var(--pf-yellow);color:#0b0b0b;border-radius:999px;font-size:1rem;font-weight:700;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px}
-.pf-cart-btn__label{font-size:1.2rem;line-height:1.2;text-align:left}
+.pf-cart-btn__label{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;font-size:1.05rem;line-height:1.15;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pf-cart-btn__label b{font-size:1.2rem;letter-spacing:0;text-transform:none;font-weight:600}
 .pf-burger{display:inline-flex}
 
 /* mega menu */
