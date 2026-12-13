@@ -12,7 +12,7 @@
 <section class="pf-page-hero"><div class="pf-wrap"><h1>Shop all supplements</h1><nav><a href="index.html">Home</a> / Shop</nav></div></section>
 <section class="pf-section"><div class="pf-wrap pf-shop">
   <aside class="pf-filters">
-    <h4>Category</h4><div data-cats><a href="shop.html?cat=" class="is-active">All products</a><a href="shop.html?cat=frontpage">Sport supplement</a><a href="shop.html?cat=bundle">Bundle offers</a><a href="shop.html?cat=offer">Special offers</a><a href="shop.html?cat=creatine">Creatine</a><a href="shop.html?cat=mass-gainer">Mass gainers</a><a href="shop.html?cat=pre-workout">Pre-workout</a><a href="shop.html?cat=vitamins">Vitamins &amp; minerals</a><a href="shop.html?cat=amino">Amino acids</a><a href="shop.html?cat=snacks">Protein bars &amp; snacks</a><a href="shop.html?cat=clothes">Clothes &amp; accessories</a></div>
+    <h4>Category</h4><div data-cats><a href="shop.html?cat=" class="is-active">All products <span style="color:#9a9a9a">(429)</span></a><a href="shop.html?cat=bundle">Bundle Offers <span style="color:#9a9a9a">(24)</span></a><a href="shop.html?cat=offer">Special Offers <span style="color:#9a9a9a">(337)</span></a><a href="shop.html?cat=whey">Whey Protein <span style="color:#9a9a9a">(113)</span></a><a href="shop.html?cat=isolate">Isolate Protein <span style="color:#9a9a9a">(27)</span></a><a href="shop.html?cat=mass-gainer">Mass Gainer <span style="color:#9a9a9a">(31)</span></a><a href="shop.html?cat=creatine">Creatine <span style="color:#9a9a9a">(60)</span></a><a href="shop.html?cat=amino">Amino Acids <span style="color:#9a9a9a">(46)</span></a><a href="shop.html?cat=carbs">Carbs <span style="color:#9a9a9a">(18)</span></a><a href="shop.html?cat=pre-workout">Pre-Workout <span style="color:#9a9a9a">(23)</span></a><a href="shop.html?cat=vitamins">Multi-vitamin &amp; minerals <span style="color:#9a9a9a">(128)</span></a><a href="shop.html?cat=test">Test Boosters <span style="color:#9a9a9a">(22)</span></a><a href="shop.html?cat=fat-burner">Fat-Burners <span style="color:#9a9a9a">(26)</span></a></div>
     <h4>Brand</h4><div data-brands><label><input type="checkbox" name="brand" value="NOW">Now <span style="color:#9a9a9a">(36)</span></label><label><input type="checkbox" name="brand" value="YAVA">Yava <span style="color:#9a9a9a">(22)</span></label><label><input type="checkbox" name="brand" value="OPTIMUM">Optimum <span style="color:#9a9a9a">(20)</span></label><label><input type="checkbox" name="brand" value="NUTREX">Nutrex <span style="color:#9a9a9a">(18)</span></label><label><input type="checkbox" name="brand" value="BIG">Big <span style="color:#9a9a9a">(17)</span></label><label><input type="checkbox" name="brand" value="SKELETON">Skeleton <span style="color:#9a9a9a">(15)</span></label><label><input type="checkbox" name="brand" value="APPLIED">Applied <span style="color:#9a9a9a">(14)</span></label><label><input type="checkbox" name="brand" value="KEVIN">Kevin <span style="color:#9a9a9a">(10)</span></label><label><input type="checkbox" name="brand" value="MUSCLETECH">Muscletech <span style="color:#9a9a9a">(10)</span></label><label><input type="checkbox" name="brand" value="CAMPRO">Campro <span style="color:#9a9a9a">(10)</span></label><label><input type="checkbox" name="brand" value="MARVELOUS">Marvelous <span style="color:#9a9a9a">(10)</span></label><label><input type="checkbox" name="brand" value="SUPERIOR">Superior <span style="color:#9a9a9a">(9)</span></label><label><input type="checkbox" name="brand" value="NUTRICOST">Nutricost <span style="color:#9a9a9a">(8)</span></label><label><input type="checkbox" name="brand" value="ANIMAL">Animal <span style="color:#9a9a9a">(7)</span></label><label><input type="checkbox" name="brand" value="TRACTOR">Tractor <span style="color:#9a9a9a">(7)</span></label><label><input type="checkbox" name="brand" value="NUTRIVILLE">Nutriville <span style="color:#9a9a9a">(7)</span></label><label><input type="checkbox" name="brand" value="FARAH">Farah <span style="color:#9a9a9a">(6)</span></label><label><input type="checkbox" name="brand" value="VERTEX">Vertex <span style="color:#9a9a9a">(6)</span></label></div>
     <h4>Price</h4>
     <label><input type="checkbox" name="price" value="0-1000">Under LE 1,000</label>
@@ -39,6 +39,7 @@
   </div>
 </div></section></main>
 <script src="assets/js/pf.js?v1797125501?v1797125385?v1797125293?v5?v5"></script>
+<script src="assets/js/collections.js?v=2026121302"></script>
 <script>
 
 window.pfPage = function () {
@@ -49,19 +50,10 @@ window.pfPage = function () {
   var state = { cat: params.get('cat') || '', page: 1, sort: 'featured', brands: [], prices: [], offer: false };
   var PER = 12;
   function matchCat(p, cat) {
-    var n = p.name.toLowerCase();
-    var t = (p.tags || []).map(function (x) { return x.toLowerCase(); });
-    if (!cat || cat === 'frontpage') return true;
-    if (cat === 'bundle') return n.indexOf('+') >= 0 || t.indexOf('bundle') >= 0;
-    if (cat === 'offer') return (p.compare && p.compare > p.price) || t.indexOf('offer') >= 0;
-    if (cat === 'creatine') return n.indexOf('creatine') >= 0;
-    if (cat === 'mass-gainer') return /mass|gainer/.test(n);
-    if (cat === 'pre-workout') return /pre-workout|pre workout/.test(n);
-    if (cat === 'vitamins') return /vitamin|omega|multi|zinc|magnesium|d3/.test(n);
-    if (cat === 'amino') return /amino|eaa|bcaa|glutamine|carnitine/.test(n);
-    if (cat === 'snacks') return /cookie|bar|peanut|snack/.test(n);
-    if (cat === 'clothes') return /shaker|shirt|tee|bag|cap|socks/.test(n);
-    return true;
+    if (!cat || cat === 'all') return true;
+    var meta = (window.PF_CATS || []).filter(function (c) { return c.s === cat; })[0];
+    if (!meta) return true;
+    return !!(((window.PF_CAT_MASK || {})[p.handle] || 0) & (1 << meta.b));
   }
   function filtered() {
     var list = window.__cat.filter(function (p) {
@@ -123,6 +115,10 @@ window.pfPage = function () {
     });
   });
   document.querySelector('input[name=offer]').addEventListener('change', function (e) { state.offer = e.target.checked; state.page = 1; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cats] a'), function (a) {
+    var u = new URL(a.href);
+    a.classList.toggle('is-active', (u.searchParams.get('cat') || '') === (state.cat || ''));
+  });
   window.pfLoad().then(function (d) { window.__cat = d; render(); });
 };
 
