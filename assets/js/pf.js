@@ -21,7 +21,7 @@
 
   function shell() {
     var path = location.pathname.split('/').pop() || 'index.html';
-    var bar = ['Free shipping on orders above 4000EGP', 'Subscribe get 30% off', 'Inspect before you pay', '2-3 day delivery across Egypt'];
+    var bar = ['Free shipping on orders above 4000EGP', 'Free shipping on orders above 4000EGP', 'Free shipping on orders above 4000EGP'];
     var barHtml = '';
     for (var r = 0; r < 2; r++) bar.forEach(function (t) { barHtml += '<span class="pf-bar__item">' + t + '</span>'; });
 
@@ -31,7 +31,7 @@
       '<header class="pf-hdr"><div class="pf-hdr__inner">' +
         '<button class="pf-icon pf-burger" type="button" data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>' +
         '<a class="pf-hdr__logo" href="index.html"><img src="assets/img/logo.png" alt="Power Fit Supplements"></a>' +
-        '<nav class="pf-hdr__nav" aria-label="Main menu">' + NAV.map(function (n) {
+        '<nav class="pf-hdr__nav" aria-label="Main menu" style="display:none">' + NAV.map(function (n) {
           var active = (n[1].split('?')[0] === path) ? ' class="is-active"' : '';
           return '<a href="' + n[1] + '"' + active + '>' + n[0] + '</a>';
         }).join('') + '</nav>' +
