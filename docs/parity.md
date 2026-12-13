@@ -26,11 +26,11 @@ Every value below was read from the live site (its HTML, its theme CSS, its Shop
 | Section | Source | Clone | Note |
 |---|---|---|---|
 | Announcement bar | yellow marquee, "FREE SHIPPING ON ORDERS ABOVE 4000EGP" | pass | clone also carries the store's other lines (subscribe 30%, inspect before you pay, 2-3 day delivery) |
-| Header | logo, search, account, cart with count and total | pass | same layout, same icon set |
+| Header | burger + logo + search/account/cart, no inline nav | pass | burger opens the same panel; inline nav removed to match the source |
 | Mega menu | categories + brands panel | pass | opens on hover and on click, closes after 220ms, includes a promo block |
 | Hero slider | 4 slides, real copy and prices, tabs 01-04, arrows | pass | all four slides reproduce the live copy, prices, compare prices and "save" amounts, linked to the same products |
 | Category strip | image tiles with product counts | pass | 8 tiles, counts taken from the store's own collections |
-| Shop by goal | 4 tiles (Bulk up / Get shredded / Stay lean / Train harder) with copy | pass | copy taken from the live section |
+| Shop by goal | 4 tiles (Bulk up / Get shredded / Stay lean / Train harder) with copy | pass | copy taken from the live section; product shot sits on the right of each tile |
 | On Sale Now | product rail with arrows | pass | rail scrolls with arrow buttons; cards carry the real discount badges |
 | Marquee band | "FREE SHIPPING / BUNDLE & SAVE" | pass | |
 | Hot deals | dark panel, "up to 38% off", SHOP DEALS | pass | percentage and CTA text taken from the live section |
@@ -97,6 +97,6 @@ Every value below was read from the live site (its HTML, its theme CSS, its Shop
 3. **Brand logos and brand pages**: the store's brand row is a link list with product images; no logo files were available, so brands are a text facet in the shop filters.
 4. **Accounts and checkout**: no customer accounts, no payments. The live store runs both on Shopify.
 5. **Payment icons** are text badges, not the source SVGs.
-6. **Hero artwork**: the source uses its own composited art with a textured "CREATINE/WHEY" backdrop; the clone composes the same layout from the product cutouts plus a CSS outlined word, because the original art is not redistributed.
+6. **Hero artwork**: the source uses its own composited art with a textured "CREATINE/WHEY" backdrop; the clone composes the same layout from the product cutouts (background flood-filled out of the catalogue photo) plus a CSS outlined word, because the original art is not redistributed.
 7. **Slider interval** on the source could not be read, so the clone uses 6s.
 8. **FAQ page** has no source page; its answers restate the store's published shipping, returns and announcement facts.
