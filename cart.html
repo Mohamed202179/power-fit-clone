@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your cart - Power Fit Supplements Egypt</title>
+<meta name="description" content="Review the items in your cart.">
+<link rel="stylesheet" href="assets/css/pf.css">
+</head>
+<body data-brand="Power Fit">
+<main>
+<section class="pf-page-hero"><div class="pf-wrap"><h1>Your cart</h1><nav><a href="index.html">Home</a> / Cart</nav></div></section>
+<section class="pf-section"><div class="pf-wrap"><div class="pf-prose" data-cart-page></div>
+<div style="display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap"><a class="pf-btn pf-btn--outline" href="shop.html">Continue shopping</a><a class="pf-btn pf-btn--yellow" href="checkout.html">Checkout</a></div>
+</div></section></main>
+<script src="assets/js/pf.js"></script>
+<script>
+
+window.pfPage = function () {
+  function draw() {
+    var c = window.pfCart.cart();
+    var box = document.querySelector('[data-cart-page]');
+    if (!c.length) { box.innerHTML = '<p>Your cart is empty.</p>'; return; }
+    var total = c.reduce(function (s, x) { return s + x.price * x.qty; }, 0);
+    box.innerHTML = c.map(function (x) {
+      return '<div class="pf-line" style="grid-template-columns:84px 1fr auto;margin-bottom:1.2rem"><img src="' + x.img + '" alt=""><div><strong>' + x.name + '</strong><span>' + window.pfCart.money(x.price) + ' each</span></div>' +
+        '<div class="pf-qty"><button type="button" data-dec="' + x.id + '">-</button><b>' + x.qty + '</b><button type="button" data-inc="' + x.id + '">+</button></div></div>';
+    }).join('') + '<p style="font-size:1.8rem;margin-top:2rem"><b>Subtotal: ' + window.pfCart.money(total) + '</b></p><p style="font-size:1.3rem;color:#6b6b6b">Shipping is calculated at checkout. Free over LE 4,000.</p>';
+    box.querySelectorAll('[data-inc]').forEach(function (b) { b.onclick = function () { window.pfCart.change(b.getAttribute('data-inc'), 1); draw(); }; });
+    box.querySelectorAll('[data-dec]').forEach(function (b) { b.onclick = function () { window.pfCart.change(b.getAttribute('data-dec'), -1); draw(); }; });
+  }
+  draw();
+};
+
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop all supplements - Power Fit Supplements Egypt</title>
+<meta name="description" content="Every supplement in the Power Fit catalogue: protein, creatine, pre-workout, mass gainers, vitamins and accessories.">
+<link rel="stylesheet" href="assets/css/pf.css">
+</head>
+<body data-brand="Power Fit">
+<main>
+<section class="pf-page-hero"><div class="pf-wrap"><h1>Shop all supplements</h1><nav><a href="index.html">Home</a> / Shop</nav></div></section>
+<section class="pf-section"><div class="pf-wrap pf-shop">
+  <aside class="pf-filters">
+    <h4>Category</h4><div data-cats><a href="shop.html?cat=" class="is-active">All products</a><a href="shop.html?cat=frontpage">Sport supplement</a><a href="shop.html?cat=bundle">Bundle offers</a><a href="shop.html?cat=offer">Special offers</a><a href="shop.html?cat=creatine">Creatine</a><a href="shop.html?cat=mass-gainer">Mass gainers</a><a href="shop.html?cat=pre-workout">Pre-workout</a><a href="shop.html?cat=vitamins">Vitamins &amp; minerals</a><a href="shop.html?cat=amino">Amino acids</a><a href="shop.html?cat=snacks">Protein bars &amp; snacks</a><a href="shop.html?cat=clothes">Clothes &amp; accessories</a></div>
+    <h4>Brand</h4><div data-brands><label><input type="checkbox" name="brand" value="NOW">Now <span style="color:#9a9a9a">(36)</span></label><label><input type="checkbox" name="brand" value="YAVA">Yava <span style="color:#9a9a9a">(22)</span></label><label><input type="checkbox" name="brand" value="OPTIMUM">Optimum <span style="color:#9a9a9a">(20)</span></label><label><input type="checkbox" name="brand" value="NUTREX">Nutrex <span style="color:#9a9a9a">(18)</span></label><label><input type="checkbox" name="brand" value="BIG">Big <span style="color:#9a9a9a">(17)</span></label><label><input type="checkbox" name="brand" value="SKELETON">Skeleton <span style="color:#9a9a9a">(15)</span></label><label><input type="checkbox" name="brand" value="APPLIED">Applied <span style="color:#9a9a9a">(14)</span></label><label><input type="checkbox" name="brand" value="KEVIN">Kevin <span style="color:#9a9a9a">(10)</span></label><label><input type="checkbox" name="brand" value="MUSCLETECH">Muscletech <span style="color:#9a9a9a">(10)</span></label><label><input type="checkbox" name="brand" value="CAMPRO">Campro <span style="color:#9a9a9a">(10)</span></label><label><input type="checkbox" name="brand" value="MARVELOUS">Marvelous <span style="color:#9a9a9a">(10)</span></label><label><input type="checkbox" name="brand" value="SUPERIOR">Superior <span style="color:#9a9a9a">(9)</span></label><label><input type="checkbox" name="brand" value="NUTRICOST">Nutricost <span style="color:#9a9a9a">(8)</span></label><label><input type="checkbox" name="brand" value="ANIMAL">Animal <span style="color:#9a9a9a">(7)</span></label><label><input type="checkbox" name="brand" value="TRACTOR">Tractor <span style="color:#9a9a9a">(7)</span></label><label><input type="checkbox" name="brand" value="NUTRIVILLE">Nutriville <span style="color:#9a9a9a">(7)</span></label><label><input type="checkbox" name="brand" value="FARAH">Farah <span style="color:#9a9a9a">(6)</span></label><label><input type="checkbox" name="brand" value="VERTEX">Vertex <span style="color:#9a9a9a">(6)</span></label></div>
+    <h4>Price</h4>
+    <label><input type="checkbox" name="price" value="0-1000">Under LE 1,000</label>
+    <label><input type="checkbox" name="price" value="1000-2000">LE 1,000 - 2,000</label>
+    <label><input type="checkbox" name="price" value="2000-4000">LE 2,000 - 4,000</label>
+    <label><input type="checkbox" name="price" value="4000-99999">Over LE 4,000</label>
+    <h4>Offers</h4>
+    <label><input type="checkbox" name="offer" value="1">On sale only</label>
+  </aside>
+  <div>
+    <div class="pf-toolbar">
+      <span class="pf-count" data-count>Loading...</span>
+      <label style="display:flex;align-items:center;gap:.8rem;font-size:1.3rem">Sort
+        <select data-sort>
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="name">Name A-Z</option>
+          <option value="discount">Biggest discount</option>
+        </select></label>
+    </div>
+    <div class="pf-grid" data-grid></div>
+    <div class="pf-pager" data-pager></div>
+  </div>
+</div></section></main>
+<script src="assets/js/pf.js"></script>
+<script>
+
+window.pfPage = function () {
+  var grid = document.querySelector('[data-grid]');
+  var countEl = document.querySelector('[data-count]');
+  var pager = document.querySelector('[data-pager]');
+  var params = new URLSearchParams(location.search);
+  var state = { cat: params.get('cat') || '', page: 1, sort: 'featured', brands: [], prices: [], offer: false };
+  var PER = 12;
+  function matchCat(p, cat) {
+    var n = p.name.toLowerCase();
+    var t = (p.tags || []).map(function (x) { return x.toLowerCase(); });
+    if (!cat || cat === 'frontpage') return true;
+    if (cat === 'bundle') return n.indexOf('+') >= 0 || t.indexOf('bundle') >= 0;
+    if (cat === 'offer') return (p.compare && p.compare > p.price) || t.indexOf('offer') >= 0;
+    if (cat === 'creatine') return n.indexOf('creatine') >= 0;
+    if (cat === 'mass-gainer') return /mass|gainer/.test(n);
+    if (cat === 'pre-workout') return /pre-workout|pre workout/.test(n);
+    if (cat === 'vitamins') return /vitamin|omega|multi|zinc|magnesium|d3/.test(n);
+    if (cat === 'amino') return /amino|eaa|bcaa|glutamine|carnitine/.test(n);
+    if (cat === 'snacks') return /cookie|bar|peanut|snack/.test(n);
+    if (cat === 'clothes') return /shaker|shirt|tee|bag|cap|socks/.test(n);
+    return true;
+  }
+  function filtered() {
+    var list = window.__cat.filter(function (p) {
+      if (!matchCat(p, state.cat)) return false;
+      if (state.offer && !(p.compare && p.compare > p.price)) return false;
+      if (state.brands.length) {
+        var b = p.name.split(' ')[0].toUpperCase().replace(/[,.]+$/, '');
+        if (state.brands.indexOf(b) < 0) return false;
+      }
+      if (state.prices.length) {
+        var ok = state.prices.some(function (r) {
+          var a = r.split('-').map(Number);
+          return p.price >= a[0] && p.price <= a[1];
+        });
+        if (!ok) return false;
+      }
+      return true;
+    });
+    if (state.sort === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
+    if (state.sort === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
+    if (state.sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    if (state.sort === 'discount') list.sort(function (a, b) {
+      var da = a.compare ? 1 - a.price / a.compare : 0, db = b.compare ? 1 - b.price / b.compare : 0;
+      return db - da;
+    });
+    return list;
+  }
+  function render() {
+    var list = filtered();
+    var pages = Math.max(1, Math.ceil(list.length / PER));
+    if (state.page > pages) state.page = 1;
+    var slice = list.slice((state.page - 1) * PER, state.page * PER);
+    grid.innerHTML = slice.map(window.pfCard).join('');
+    countEl.textContent = list.length.toLocaleString('en-US') + ' products';
+    var ph = '';
+    for (var i = 1; i <= pages; i++) ph += '<button type="button" data-page="' + i + '"' + (i === state.page ? ' class="is-active"' : '') + '>' + i + '</button>';
+    pager.innerHTML = pages > 1 ? ph : '';
+    window.pfBindAdd(grid);
+    window.pfReveal();
+  }
+  pager.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-page]');
+    if (!b) return;
+    state.page = +b.getAttribute('data-page');
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.querySelector('[data-sort]').addEventListener('change', function (e) { state.sort = e.target.value; state.page = 1; render(); });
+  document.querySelectorAll('input[name=brand]').forEach(function (c) {
+    c.addEventListener('change', function () {
+      state.brands = Array.from(document.querySelectorAll('input[name=brand]:checked')).map(function (x) { return x.value; });
+      state.page = 1; render();
+    });
+  });
+  document.querySelectorAll('input[name=price]').forEach(function (c) {
+    c.addEventListener('change', function () {
+      state.prices = Array.from(document.querySelectorAll('input[name=price]:checked')).map(function (x) { return x.value; });
+      state.page = 1; render();
+    });
+  });
+  document.querySelector('input[name=offer]').addEventListener('change', function (e) { state.offer = e.target.checked; state.page = 1; render(); });
+  window.pfLoad().then(function (d) { window.__cat = d; render(); });
+};
+
+</script>
+</body>
+</html>

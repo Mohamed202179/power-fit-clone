@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search - Power Fit Supplements Egypt</title>
+<meta name="description" content="Search the Power Fit catalogue.">
+<link rel="stylesheet" href="assets/css/pf.css">
+</head>
+<body data-brand="Power Fit">
+<main>
+<section class="pf-page-hero"><div class="pf-wrap"><h1>Search</h1><nav><a href="index.html">Home</a> / Search</nav></div></section>
+<section class="pf-section"><div class="pf-wrap">
+<form class="pf-form" style="max-width:640px;display:flex;gap:1rem;margin-bottom:2.4rem" data-search-form>
+  <input type="search" name="q" placeholder="Search products, brands..." aria-label="Search" style="flex:1">
+  <button class="pf-btn pf-btn--yellow" type="submit">Search</button></form>
+<p class="pf-count" data-search-count></p>
+<div class="pf-grid" data-search-grid></div>
+</div></section></main>
+<script src="assets/js/pf.js"></script>
+<script>
+
+window.pfPage = function () {
+  var params = new URLSearchParams(location.search);
+  var q = (params.get('q') || '').trim();
+  var input = document.querySelector('[data-search-form] input');
+  input.value = q;
+  window.pfLoad().then(function (d) {
+    var list = q ? d.filter(function (p) {
+      var hay = (p.name + ' ' + (p.tags || []).join(' ') + ' ' + p.text).toLowerCase();
+      return q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+    }) : [];
+    document.querySelector('[data-search-count]').textContent = q ? list.length.toLocaleString('en-US') + ' results for "' + q + '"' : 'Type a product or brand to search the catalogue.';
+    var grid = document.querySelector('[data-search-grid]');
+    grid.innerHTML = list.slice(0, 48).map(window.pfCard).join('');
+    window.pfBindAdd(grid);
+    window.pfReveal();
+  });
+};
+
+</script>
+</body>
+</html>

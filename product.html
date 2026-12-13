@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product - Power Fit Supplements Egypt</title>
+<meta name="description" content="Product details, price and description from the Power Fit catalogue.">
+<link rel="stylesheet" href="assets/css/pf.css">
+</head>
+<body data-brand="Power Fit">
+<main>
+<section class="pf-section" style="padding-top:2.4rem"><div class="pf-wrap">
+  <nav style="font-size:1.25rem;color:#6b6b6b;margin-bottom:1.6rem"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span data-p-crumb></span></nav>
+  <div class="pf-pdp">
+    <div class="pf-pdp__gallery"><div class="pf-pdp__thumbs" data-p-thumbs></div>
+      <div class="pf-pdp__main"><img data-p-main alt=""></div></div>
+    <div>
+      <h1 data-p-name>Loading...</h1>
+      <div class="pf-pdp__price"><span data-p-price></span></div>
+      <div class="pf-note" data-p-note>100% original - inspect before you pay - 2-3 day delivery across Egypt - free shipping over LE 4,000</div>
+      <div class="pf-pdp__buy">
+        <button class="pf-btn pf-btn--yellow" type="button" data-p-add>Add to cart</button>
+        <a class="pf-btn pf-btn--outline" href="https://wa.me/201501039783" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+      <div class="pf-pdp__meta">
+        <span>SKU: <b data-p-sku>-</b></span>
+        <span>Brand: <b data-p-brand>-</b></span>
+        <span>Availability: <b data-p-avail>-</b></span>
+      </div>
+      <div class="pf-pdp__desc" data-p-desc></div>
+    </div>
+  </div>
+  <div class="pf-head" style="margin-top:4.8rem"><div><span class="pf-eyebrow">More to stack</span><h2>Related products</h2></div></div>
+  <div class="pf-grid" data-related></div>
+</div></section></main>
+<script src="assets/js/pf.js"></script>
+<script>
+
+window.pfPage = function () {
+  var id = new URLSearchParams(location.search).get('id');
+  window.pfLoad().then(function (d) {
+    var p = d.filter(function (x) { return x.id === id; })[0] || d[0];
+    document.title = p.name + ' - Power Fit Supplements Egypt';
+    document.querySelector('[data-p-name]').textContent = p.name;
+    document.querySelector('[data-p-crumb]').textContent = p.name.slice(0, 48);
+    var priceHtml = '<span style="font-family:var(--font-display);font-size:3rem">' + window.pfCart.money(p.price) + '</span>';
+    if (p.compare && p.compare > p.price) {
+      priceHtml += '<s>' + window.pfCart.money(p.compare) + '</s><span class="pf-price__save" style="color:#b38600;border-color:#f0a800;background:#fff8dc">Save ' + window.pfCart.money(p.compare - p.price) + '</span>';
+    }
+    document.querySelector('[data-p-price]').innerHTML = priceHtml;
+    var main = document.querySelector('[data-p-main]');
+    main.src = p.img;
+    main.alt = p.name;
+    document.querySelector('[data-p-sku]').textContent = p.id.slice(0, 10).toUpperCase();
+    document.querySelector('[data-p-brand]').textContent = p.name.split(' ')[0];
+    document.querySelector('[data-p-avail]').textContent = p.available ? 'In stock' : 'Out of stock';
+    document.querySelector('[data-p-desc]').innerHTML = p.desc || '<p>No description published for this product in the store catalogue.</p>';
+    document.querySelector('[data-p-add]').addEventListener('click', function () { window.pfCart.add(p); });
+    var rel = d.filter(function (x) { return x.id !== p.id; }).slice(0, 8);
+    var relBox = document.querySelector('[data-related]');
+    relBox.innerHTML = rel.map(window.pfCard).join('');
+    window.pfBindAdd(relBox);
+    window.pfReveal();
+  });
+};
+
+</script>
+</body>
+</html>
