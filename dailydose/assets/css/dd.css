@@ -408,3 +408,5 @@ h1,h2,h3,h4,.dd-h{text-transform:none;letter-spacing:-.01em;font-weight:800}
 .dd-note--plain{font-size:1.4rem;color:var(--dd-muted)}
 .dd-goal__num{background:var(--dd-yellow);color:#090820}
 .dd-pay span{background:rgba(255,255,255,.12)}
+.dd-hero__art img{border-radius:16px}
+.dd-hero__badge{background:rgba(9,8,32,.9)}
