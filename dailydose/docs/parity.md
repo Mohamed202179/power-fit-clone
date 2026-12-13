@@ -1,6 +1,6 @@
 # Daily Dose — parity notes
 
-Template: the Power Fit clone (this repo, root) re-skinned and re-filled for Daily Dose.
+Template: the base template in this repository's root, re-skinned and re-filled for Daily Dose.
 Structure, layout, section order and interactions are unchanged. What changes is the theme
 layer (colour, type, logo), the catalogue, the copy and the policy facts.
 
@@ -52,7 +52,7 @@ Source of every fact here: the Daily Dose store itself — `daily-dose-store.ver
 1. **No product descriptions.** The store publishes no written description for any product, only
    brand and category. The product page shows the facts the store does publish and says so instead
    of inventing copy.
-2. **No sale or compare-at prices.** Nothing in the catalogue is discounted, so the Power Fit
+2. **No sale or compare-at prices.** Nothing in the catalogue is discounted, so the base template
    template's discount surfaces (Hot deals, percentage badges, "on sale only") are gone. The bundle
    block carries the one real saving the store has.
 3. **No privacy page.** The store has no `/en/privacy` (404), so this template has none either.
@@ -62,5 +62,5 @@ Source of every fact here: the Daily Dose store itself — `daily-dose-store.ver
 5. **Payment methods undecided.** The store's FAQ says methods are still being decided, so the
    footer says "cash on delivery coming soon" rather than showing payment marks.
 6. **No reviews.** Every product shows 0 reviews on the store; no testimonial section is invented.
-7. **Accounts.** The live store has its own account system; this template keeps the Power Fit
+7. **Accounts.** The live store has its own account system; this template keeps the base template
    placeholder form and says it submits nothing.
