@@ -410,3 +410,10 @@ h1,h2,h3,h4,.dd-h{text-transform:none;letter-spacing:-.01em;font-weight:800}
 .dd-pay span{background:rgba(255,255,255,.12)}
 .dd-hero__art img{border-radius:16px}
 .dd-hero__badge{background:rgba(9,8,32,.9)}
+/* float sits bottom-right, as on the Daily Dose store, so it never covers headings or the first card */
+.dd-wa{left:auto;right:18px;bottom:18px;width:50px;height:50px}
+.dd-wa svg{width:26px;height:26px}
+/* authenticity badge is a pill under the packshot, never on top of it */
+.dd-hero__art{display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.dd-hero__badge{position:static;width:auto;height:auto;min-width:0;border-radius:999px;padding:.8rem 1.6rem;border:1px solid rgba(126,140,255,.55);background:rgba(126,140,255,.14);display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:center}
+@media (max-width:560px){.dd-hero__badge{width:auto;height:auto;font-size:1.05rem;padding:.7rem 1.3rem}}
